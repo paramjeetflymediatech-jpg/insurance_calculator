@@ -1,0 +1,72 @@
+{
+  "siteUrl": "https://insurehorizons.ca",
+  "homeSeo": {
+    "title": "Insurance for Every Chapter | Insure Horizons",
+    "description": "Explore and compare travel, visitors, life, health, and income protection insurance. Get tailored estimates and guidance from a licensed Canadian broker.",
+    "canonicalPath": "/",
+    "ogTitle": "Insurance for Every Chapter | Insure Horizons",
+    "ogDescription": "Clear guidance to compare insurance options for the people and plans that matter to you.",
+    "ogImage": ""
+  },
+  "blogSeo": {
+    "title": "Insurance Blogs and Guides | Insure Horizons",
+    "description": "Practical guides to help you understand travel, visitors, life, health, and income protection insurance in Canada.",
+    "canonicalPath": "/blogs",
+    "ogTitle": "Insurance Blogs and Guides | Insure Horizons",
+    "ogDescription": "Straightforward insurance information for your next decision.",
+    "ogImage": ""
+  },
+  "blogHeading": "Insurance blogs & insights",
+  "blogIntro": "Straightforward answers and practical tips to help you understand your insurance options.",
+  "faqHeading": "Questions, answered",
+  "faqIntro": "A few useful details about comparing coverage and getting help from our team.",
+  "productSeo": {},
+  "blogPosts": [
+    {
+      "id": "guide-super-visa",
+      "slug": "super-visa-insurance-coverage-guide",
+      "title": "How much Super Visa insurance coverage do parents need?",
+      "excerpt": "Understand the main coverage choices families review when arranging a Super Visa policy for a parent or grandparent.",
+      "body": "When arranging a visit to Canada, families often start by checking the Super Visa insurance requirements and the visitor’s health needs. The right amount depends on the policy requirements, length of stay, budget, and the care the visitor may need.\n\nCompare the coverage limit, deductible, exclusions, and pre-existing condition rules together. A lower premium can come with a higher deductible or more limited eligibility, so review the policy wording before choosing.\n\nAsk an advisor to confirm that the plan meets current requirements and fits the visitor’s circumstances. Premiums and eligibility are set by the insurer and can change after underwriting.",
+      "category": "Visitors insurance",
+      "publishedAt": "2026-11-27",
+      "published": true,
+      "seoTitle": "Super Visa Insurance Coverage Guide for Families",
+      "seoDescription": "Learn what to compare when choosing Super Visa insurance coverage, including limits, deductibles, exclusions, and pre-existing condition rules.",
+      "ogImage": ""
+    },
+    {
+      "id": "guide-term-whole-life",
+      "slug": "term-life-vs-whole-life-insurance",
+      "title": "Term life vs. whole life insurance: what should you compare?",
+      "excerpt": "A plain-language look at how term and whole life policies differ, and the questions to ask before you choose.",
+      "body": "Term life insurance covers a chosen period. It is often reviewed for needs with a time horizon, such as mortgage payments or income support while children are dependent. Premiums and renewal terms depend on the policy and insurer.\n\nWhole life insurance is designed to provide permanent coverage while premiums are paid. Some policies include a cash value feature. Costs, guarantees, and values vary by contract, so review the policy details carefully.\n\nThink about how long you need coverage, what you can afford, and whether flexibility or permanent protection matters most. An advisor can help compare policy illustrations and explain the trade-offs for your situation.",
+      "category": "Life insurance",
+      "publishedAt": "2026-11-27",
+      "published": true,
+      "seoTitle": "Term Life vs Whole Life Insurance: Key Differences",
+      "seoDescription": "Compare term and whole life insurance by coverage period, premiums, cash value, and the needs each type may help address.",
+      "ogImage": ""
+    },
+    {
+      "id": "travel-insurance-checklist",
+      "slug": "travel-insurance-checklist-before-you-go",
+      "title": "A travel insurance checklist before you go",
+      "excerpt": "Review trip dates, medical needs, exclusions, and emergency support before you leave home.",
+      "body": "Before buying travel insurance, confirm the dates and destinations on your policy match your itinerary. Check whether the plan covers emergency medical care, trip interruption, or cancellation, based on what you need.\n\nRead the eligibility rules and exclusions. Some plans ask about medical conditions, activities, or the timing of your purchase. Keep the insurer’s emergency contact details with your travel documents.\n\nCoverage varies by plan and insurer. If anything in the wording is unclear, ask for an explanation before you travel.",
+      "category": "Travel insurance",
+      "publishedAt": "2026-11-27",
+      "published": true,
+      "seoTitle": "Travel Insurance Checklist Before Your Trip",
+      "seoDescription": "Use this travel insurance checklist to review dates, destinations, medical coverage, exclusions, and emergency contacts before a trip.",
+      "ogImage": ""
+    }
+  ],
+  "faqs": [
+    { "id": "compare", "question": "How does the insurance comparison work?", "answer": "Choose a type of coverage, answer a short set of questions, then review illustrative options side by side. The estimates help you compare; the insurer confirms final pricing and eligibility." },
+    { "id": "quotes", "question": "Are the prices shown live insurance quotes?", "answer": "The website currently shows illustrative estimates for comparison. They are not insurer offers or guarantees. A licensed advisor can confirm available plans, terms, and premiums with the insurer." },
+    { "id": "buy", "question": "Can I buy a policy directly from this website?", "answer": "Use the Buy or Contact option to ask our team about the next steps. An advisor can help with the application, and the insurer confirms the final policy and eligibility." },
+    { "id": "advice", "question": "Can I speak with an advisor before choosing?", "answer": "Yes. Contact the Insure Horizons team by phone or email to discuss your needs and questions before you decide." },
+    { "id": "coverage", "question": "Does the lowest premium mean the best policy?", "answer": "Not always. Compare coverage limits, deductibles, exclusions, eligibility, and service alongside the premium. The right fit depends on your circumstances and the policy wording." }
+  ]
+}
