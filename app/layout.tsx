@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import '../src/index.css';
-
+import { SpeedInsights } from "@vercel/speed-insights/next"
 export const metadata: Metadata = {
   title: 'Insure Horizons | Insurance for Every Chapter',
   description: 'Explore and compare travel, visitor, life, health, and income protection insurance options with Insure Horizons. Get tailored quote estimates and guidance from a licensed broker.',
