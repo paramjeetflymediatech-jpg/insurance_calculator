@@ -29,7 +29,7 @@ export const INSURANCE_PRODUCTS: InsuranceProduct[] = [
     defaults: { age: '65', travelers: '1', age2: '62', coverage: '100000', days: '365', preexisting: 'no', deductible: '0', province: 'AB' }
   },
   {
-    id: 'visitors', group: 'travel', name: 'Visitors to Canada', shortName: 'Visitors to Canada',
+    id: 'visitor-to-canada', group: 'travel', name: 'Visitors to Canada', shortName: 'Visitors to Canada',
     description: 'Emergency medical coverage for visiting family, new arrivals, and guests.', icon: 'Plane', highlight: 'Flexible trip length',
     questions: [age('Visitor age'), numberQuestion('days', 'How long is the visit?', 1, 365, 'days'), coverage([['$25,000', '25000'], ['$50,000', '50000'], ['$100,000', '100000'], ['$150,000', '150000']]), selectQuestion('visitorStatus', 'Visitor type', [['Visiting family', 'family'], ['New arrival to Canada', 'arrival'], ['Work or study permit holder', 'permit']]), selectQuestion('preexisting', 'Pre-existing medical conditions', [['No', 'no'], ['Yes', 'yes']]), province('Province visitor will stay in')],
     defaults: { age: '45', days: '60', coverage: '50000', visitorStatus: 'family', preexisting: 'no', province: 'AB' }
