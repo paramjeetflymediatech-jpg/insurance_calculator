@@ -1136,6 +1136,212 @@ body { font-size: 16px; }
 .contact-page-form .contact-mailto-note { color: #526b77; }
 .contact-page-form .contact-mailto-note svg { color: #087f8c; }
 
+/* Contact Form Feedback & Submission States */
+.contact-form-feedback-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 34px 20px;
+  border-radius: 12px;
+  background: #f0f9fa;
+  border: 1px solid #cce5e8;
+  color: #12364a;
+  animation: fadeIn .24s ease-out;
+}
+.contact-feedback-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #dff2f4;
+  color: #087f8c;
+}
+.contact-form-feedback-success h3 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 400;
+  color: #12364a;
+  margin: 0;
+}
+.contact-form-feedback-success p {
+  color: #334d5b;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 440px;
+  margin: 0;
+}
+.contact-form-feedback-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #fdf2f2;
+  border: 1px solid #f8c8c8;
+  color: #a82020;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.contact-form-feedback-error svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.contact-submit:disabled {
+  opacity: 0.68;
+  cursor: not-allowed;
+}
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+/* Admin Inquiries View */
+.admin-inquiries-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.admin-status-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.admin-status-filters button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid #dce7ec;
+  background: #fff;
+  color: #334d5b;
+  cursor: pointer;
+  transition: all .16s ease;
+}
+.admin-status-filters button.active {
+  background: #087f8c;
+  color: #fff;
+  border-color: #087f8c;
+}
+.admin-inquiries-list {
+  display: grid;
+  gap: 14px;
+}
+.admin-inquiry-card {
+  padding: 18px 20px;
+  border: 1px solid #dce7ec;
+  border-radius: 12px;
+  background: #fff;
+  display: grid;
+  gap: 12px;
+  box-shadow: 0 2px 8px rgba(18,54,74,.03);
+}
+.admin-inquiry-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.admin-inquiry-customer strong {
+  font-size: 16px;
+  color: #12364a;
+  display: block;
+}
+.admin-inquiry-meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #526b77;
+  margin-top: 3px;
+}
+.admin-inquiry-meta a {
+  color: #087f8c;
+  text-decoration: none;
+  font-weight: 600;
+}
+.admin-inquiry-meta a:hover {
+  text-decoration: underline;
+}
+.admin-inquiry-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.admin-badge-source {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #eef4f7;
+  color: #405865;
+  font-weight: 600;
+}
+.admin-status-select {
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 6px;
+  border: 1px solid #dce7ec;
+  background: #fbfdfe;
+  color: #12364a;
+  cursor: pointer;
+}
+.admin-status-select.status-new {
+  background: #e7f4f5;
+  color: #075f69;
+  border-color: #8fc2c8;
+}
+.admin-status-select.status-contacted {
+  background: #fef7ea;
+  color: #925409;
+  border-color: #f7d6a5;
+}
+.admin-status-select.status-resolved {
+  background: #effaf3;
+  color: #1d733e;
+  border-color: #a8dfba;
+}
+.admin-status-select.status-archived {
+  background: #f1f4f6;
+  color: #6a7e87;
+  border-color: #d8e1e5;
+}
+.admin-inquiry-message {
+  font-size: 14px;
+  color: #334d5b;
+  line-height: 1.6;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #fbfdfe;
+  border: 1px solid #edf2f5;
+  white-space: pre-wrap;
+}
+.admin-inquiry-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #78909c;
+}
+.admin-empty-inquiries {
+  padding: 40px 20px;
+  text-align: center;
+  color: #526b77;
+  border: 1px dashed #dce7ec;
+  border-radius: 12px;
+  background: #fbfdfe;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
 @media (max-width: 700px) {
   .contact-page-content { grid-template-columns: 1fr; }
 }

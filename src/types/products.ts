@@ -3,6 +3,8 @@ export type ProductGroupId = 'travel' | 'life' | 'health';
 export type ProductId =
   | 'super_visa'
   | 'visitors'
+  | 'visitors_to_canada'
+  | 'visitor-to-canada'
   | 'travel'
   | 'student'
   | 'term_life'

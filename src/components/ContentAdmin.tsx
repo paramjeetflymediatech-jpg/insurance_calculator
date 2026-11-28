@@ -4,8 +4,21 @@ import { useEffect, useState } from 'react';
 import type { BlogPost, FaqItem, SeoSettings, SiteContent } from '../types/siteContent';
 import { INSURANCE_PRODUCTS } from '../data/insuranceProducts';
 
-type AdminTab = 'seo' | 'blog' | 'faq';
+type AdminTab = 'seo' | 'blog' | 'faq' | 'contacts';
 type SeoKey = 'homeSeo' | 'blogSeo' | 'contactSeo' | string;
+
+interface AdminContact {
+  id: number;
+  name: string;
+  email: string;
+  phone: string | null;
+  interest: string | null;
+  message: string | null;
+  source: string;
+  status: 'new' | 'contacted' | 'resolved' | 'archived';
+  ip_address: string | null;
+  created_at: string;
+}
 
 const blankSeo: SeoSettings = { title: '', description: '', canonicalPath: '', ogTitle: '', ogDescription: '', ogImage: '' };
 const newPost = (): BlogPost => ({
@@ -35,6 +48,12 @@ export function ContentAdmin() {
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
 
+  // Contact inquiries state
+  const [contacts, setContacts] = useState<AdminContact[]>([]);
+  const [contactsTotal, setContactsTotal] = useState(0);
+  const [contactsLoading, setContactsLoading] = useState(false);
+  const [statusFilter, setStatusFilter] = useState('all');
+
   const loadContent = async () => {
     const response = await fetch('/api/admin/content', { cache: 'no-store' });
     if (!response.ok) return false;
@@ -44,7 +63,32 @@ export function ContentAdmin() {
     return true;
   };
 
-  useEffect(() => { void loadContent(); }, []);
+  const loadContacts = async (filter = statusFilter) => {
+    setContactsLoading(true);
+    try {
+      const url = filter && filter !== 'all' ? `/api/admin/contacts?status=${encodeURIComponent(filter)}` : '/api/admin/contacts';
+      const response = await fetch(url, { cache: 'no-store' });
+      if (response.ok) {
+        const data = await response.json() as { submissions: AdminContact[]; total: number };
+        setContacts(data.submissions || []);
+        setContactsTotal(data.total || 0);
+      }
+    } catch {
+      // ignore
+    } finally {
+      setContactsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    void loadContent();
+  }, []);
+
+  useEffect(() => {
+    if (content && tab === 'contacts') {
+      void loadContacts(statusFilter);
+    }
+  }, [tab, statusFilter, content]);
 
   const login = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -92,6 +136,21 @@ export function ContentAdmin() {
     else setContent({ ...content, productSeo: { ...content.productSeo, [productId]: next } });
   };
 
+  const updateContactStatus = async (id: number, nextStatus: AdminContact['status']) => {
+    try {
+      const res = await fetch('/api/admin/contacts', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, status: nextStatus }),
+      });
+      if (res.ok) {
+        setContacts((current) => current.map((c) => (c.id === id ? { ...c, status: nextStatus } : c)));
+      }
+    } catch {
+      // ignore
+    }
+  };
+
   const currentSeo = !content ? blankSeo : seoKey === 'homeSeo' ? content.homeSeo : seoKey === 'blogSeo' ? content.blogSeo : seoKey === 'contactSeo' ? content.contactSeo : content.productSeo[productId] || blankSeo;
   const selectedPost = content?.blogPosts.find((post) => post.id === selectedPostId);
   const updatePost = (next: BlogPost) => content && setContent({ ...content, blogPosts: content.blogPosts.map((post) => post.id === next.id ? next : post) });
@@ -102,7 +161,7 @@ export function ContentAdmin() {
       <section className="admin-login-card">
         <div className="section-eyebrow">Insure Horizons</div>
         <h1>Content admin</h1>
-        <p>Sign in to update blog articles, FAQs, and search metadata.</p>
+        <p>Sign in to update blog articles, FAQs, search metadata, and view inquiries.</p>
         <form onSubmit={login}>
           <label>Admin password<input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" required /></label>
           <button className="button-primary" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
@@ -117,13 +176,23 @@ export function ContentAdmin() {
     <main className="admin-page">
       <header className="admin-topbar"><a href="/">Insure<span>Horizons</span></a><div><span>Content manager</span><button type="button" onClick={logout}>Sign out</button></div></header>
       <section className="admin-workspace">
-        <div className="admin-page-heading"><div><div className="section-eyebrow">Website content</div><h1>Manage your pages</h1><p>Edit articles, FAQs, and search metadata. Changes publish when you save.</p></div><button className="button-primary" type="button" onClick={save} disabled={busy}>{busy ? 'Saving…' : 'Save changes'}</button></div>
+        <div className="admin-page-heading">
+          <div>
+            <div className="section-eyebrow">Website content</div>
+            <h1>Manage your site</h1>
+            <p>Edit articles, FAQs, search metadata, and review customer inquiries from the database.</p>
+          </div>
+          {tab !== 'contacts' && (
+            <button className="button-primary" type="button" onClick={save} disabled={busy}>{busy ? 'Saving…' : 'Save changes'}</button>
+          )}
+        </div>
         {message && <p className="admin-message" role="status">{message}</p>}
         <div className="admin-layout">
           <nav className="admin-tabs" aria-label="Content sections">
             <button type="button" className={tab === 'seo' ? 'active' : ''} onClick={() => setTab('seo')}>SEO settings</button>
             <button type="button" className={tab === 'blog' ? 'active' : ''} onClick={() => setTab('blog')}>Blog posts <span>{content.blogPosts.length}</span></button>
             <button type="button" className={tab === 'faq' ? 'active' : ''} onClick={() => setTab('faq')}>FAQs <span>{content.faqs.length}</span></button>
+            <button type="button" className={tab === 'contacts' ? 'active' : ''} onClick={() => setTab('contacts')}>Contact inquiries <span>{contactsTotal}</span></button>
           </nav>
 
           <section className="admin-editor">
@@ -150,6 +219,85 @@ export function ContentAdmin() {
               <div className="admin-editor-heading"><h2>Frequently asked questions</h2><p>These answers appear on the home page and as structured FAQ data for search engines.</p></div>
               <div className="admin-faq-list">{content.faqs.map((faq) => <div className="admin-faq-row" key={faq.id}><div className="admin-field-grid"><label className="admin-field-wide">Question<input value={faq.question} onChange={(event) => updateFaq(faq.id, { question: event.target.value })} /></label><label className="admin-field-wide">Answer<textarea rows={4} value={faq.answer} onChange={(event) => updateFaq(faq.id, { answer: event.target.value })} /></label></div><button className="admin-delete-button" type="button" onClick={() => setContent({ ...content, faqs: content.faqs.filter((item) => item.id !== faq.id) })}>Remove question</button></div>)}</div>
               <button className="admin-add-faq" type="button" onClick={() => setContent({ ...content, faqs: [...content.faqs, { id: crypto.randomUUID(), question: '', answer: '' }] })}>+ Add question</button>
+            </>}
+
+            {tab === 'contacts' && <>
+              <div className="admin-inquiries-header">
+                <div className="admin-editor-heading">
+                  <h2>Contact inquiries ({contactsTotal})</h2>
+                  <p>Inquiries received from the contact form and home page, stored in MySQL database.</p>
+                </div>
+                <div className="admin-status-filters">
+                  {['all', 'new', 'contacted', 'resolved', 'archived'].map((f) => (
+                    <button
+                      key={f}
+                      type="button"
+                      className={statusFilter === f ? 'active' : ''}
+                      onClick={() => setStatusFilter(f)}
+                    >
+                      {f.charAt(0).toUpperCase() + f.slice(1)}
+                    </button>
+                  ))}
+                  <button type="button" onClick={() => void loadContacts(statusFilter)} style={{ marginLeft: '4px' }}>
+                    ↻ Refresh
+                  </button>
+                </div>
+              </div>
+
+              {contactsLoading ? (
+                <div className="admin-empty-inquiries">Loading inquiries from MySQL...</div>
+              ) : contacts.length === 0 ? (
+                <div className="admin-empty-inquiries">
+                  <p>No contact inquiries found matching the selected filter ({statusFilter}).</p>
+                </div>
+              ) : (
+                <div className="admin-inquiries-list">
+                  {contacts.map((inquiry) => (
+                    <div className="admin-inquiry-card" key={inquiry.id}>
+                      <div className="admin-inquiry-top">
+                        <div className="admin-inquiry-customer">
+                          <strong>{inquiry.name}</strong>
+                          <div className="admin-inquiry-meta">
+                            <span>Email: <a href={`mailto:${inquiry.email}`}>{inquiry.email}</a></span>
+                            {inquiry.phone && (
+                              <span>Phone: <a href={`tel:${inquiry.phone}`}>{inquiry.phone}</a></span>
+                            )}
+                            {inquiry.interest && (
+                              <span>Interested in: <b>{inquiry.interest}</b></span>
+                            )}
+                          </div>
+                        </div>
+                        <div className="admin-inquiry-badges">
+                          <span className="admin-badge-source">
+                            {inquiry.source === 'home_page' ? 'Home page' : 'Contact page'}
+                          </span>
+                          <select
+                            className={`admin-status-select status-${inquiry.status}`}
+                            value={inquiry.status}
+                            onChange={(e) => void updateContactStatus(inquiry.id, e.target.value as AdminContact['status'])}
+                          >
+                            <option value="new">New</option>
+                            <option value="contacted">Contacted</option>
+                            <option value="resolved">Resolved</option>
+                            <option value="archived">Archived</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      {inquiry.message && (
+                        <div className="admin-inquiry-message">
+                          {inquiry.message}
+                        </div>
+                      )}
+
+                      <div className="admin-inquiry-footer">
+                        <span>Received: {new Date(inquiry.created_at).toLocaleString()}</span>
+                        <span>ID #{inquiry.id}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </>}
           </section>
         </div>

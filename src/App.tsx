@@ -4,8 +4,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, Check, CheckCircle2,
-  HeartHandshake, Mail, MapPin, Phone, ShieldCheck
+  AlertCircle, ArrowDown, ArrowRight, ArrowUpRight, Check, CheckCircle2,
+  HeartHandshake, Loader2, Mail, MapPin, Phone, RotateCcw, ShieldCheck
 } from 'lucide-react';
 import { BROKER_CONTACT } from './data/providersData';
 import { getProduct } from './data/insuranceProducts';
@@ -37,6 +37,11 @@ export const App: React.FC<AppProps> = ({ initialProductId = null, initialSiteCo
   const scrollFormOnNextDetails = useRef(false);
   const [comparedIds, setComparedIds] = useState<string[]>([]);
   const [purchaseQuote, setPurchaseQuote] = useState<ProductQuoteOption | null>(null);
+
+  const [contactSubmitting, setContactSubmitting] = useState(false);
+  const [contactSuccess, setContactSuccess] = useState(false);
+  const [contactError, setContactError] = useState<string | null>(null);
+  const [contactSubmittedInfo, setContactSubmittedInfo] = useState<{ name: string; email: string } | null>(null);
   const quotes = useMemo(
     () => product ? generateProductQuotes(product.id, answers) : [],
     [product, answers]
@@ -91,18 +96,46 @@ export const App: React.FC<AppProps> = ({ initialProductId = null, initialSiteCo
       : current.length < 3 ? [...current, quoteId] : current);
   };
 
-  const contactSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const contactSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const subject = `Insurance question from ${String(formData.get('name') || 'website visitor')}`;
-    const body = [
-      `Name: ${String(formData.get('name') || '')}`,
-      `Email: ${String(formData.get('email') || '')}`,
-      `Phone: ${String(formData.get('phone') || '')}`,
-      `I'm interested in: ${String(formData.get('interest') || '')}`,
-      '', String(formData.get('message') || '')
-    ].join('\n');
-    window.location.href = `mailto:${BROKER_CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setContactError(null);
+    setContactSubmitting(true);
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const name = String(formData.get('name') || '').trim();
+    const email = String(formData.get('email') || '').trim();
+    const phone = String(formData.get('phone') || '').trim() || null;
+    const interest = String(formData.get('interest') || '').trim() || null;
+    const message = String(formData.get('message') || '').trim() || null;
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          interest,
+          message,
+          source: 'home_page',
+        }),
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to submit inquiry.');
+      }
+
+      setContactSubmittedInfo({ name, email });
+      setContactSuccess(true);
+      form.reset();
+    } catch (err: unknown) {
+      setContactError(err instanceof Error ? err.message : 'An error occurred while sending your message.');
+    } finally {
+      setContactSubmitting(false);
+    }
   };
 
   return (
@@ -207,15 +240,52 @@ export const App: React.FC<AppProps> = ({ initialProductId = null, initialSiteCo
           <div className="contact-copy"><div className="section-eyebrow">We’re here when you’re ready</div><h2>Let’s talk about<br /><em>what matters to you.</em></h2><p>Ask a question, get help choosing a product, or talk through your options with a licensed advisor.</p>
             <div className="contact-methods"><a href={`tel:${BROKER_CONTACT.phone}`}><span><Phone className="w-4 h-4" /></span><div><small>Call us</small><strong>{BROKER_CONTACT.phone}</strong></div><ArrowUpRight className="contact-arrow w-4 h-4" /></a><a href={`mailto:${BROKER_CONTACT.email}`}><span><Mail className="w-4 h-4" /></span><div><small>Email us</small><strong>{BROKER_CONTACT.email}</strong></div><ArrowUpRight className="contact-arrow w-4 h-4" /></a><div><span><MapPin className="w-4 h-4" /></span><div><small>Visit us</small><strong>{BROKER_CONTACT.address}</strong></div></div></div>
           </div>
-          <form className="contact-form" onSubmit={contactSubmit}>
-            <div className="contact-form-heading"><div><div className="section-eyebrow">Get in touch</div><h3>How can we help?</h3></div><span className="contact-form-icon"><Mail className="w-5 h-5" /></span></div>
-            <label>Your name<input name="name" type="text" autoComplete="name" required placeholder="Enter your name" /></label>
-            <div className="contact-form-grid"><label>Email address<input name="email" type="email" autoComplete="email" required placeholder="you@example.com" /></label><label>Phone number<input name="phone" type="tel" autoComplete="tel" placeholder="Optional" /></label></div>
-            <label>What are you looking for?<select name="interest" defaultValue=""><option value="" disabled>Select a product</option><option>Travel and visitors insurance</option><option>Life insurance</option><option>Health or income protection</option><option>Something else</option></select></label>
-            <label>Message<textarea name="message" rows={3} placeholder="Tell us how we can help" /></label>
-            <button className="button-primary contact-submit" type="submit">Email our team <ArrowRight className="w-4 h-4" /></button>
-            <small className="contact-mailto-note"><Mail className="w-3.5 h-3.5" /> Your email app opens so you can review your message.</small>
-          </form>
+          {contactSuccess ? (
+            <div className="contact-form contact-form-feedback-success" role="status">
+              <div className="contact-feedback-icon">
+                <CheckCircle2 className="w-8 h-8" />
+              </div>
+              <h3>Thank you, {contactSubmittedInfo?.name || 'friend'}!</h3>
+              <p>
+                Your inquiry has been stored securely in our database. An advisor will review your notes and reach out to <strong>{contactSubmittedInfo?.email}</strong> shortly.
+              </p>
+              <button
+                type="button"
+                className="button-primary"
+                onClick={() => setContactSuccess(false)}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginTop: '10px' }}
+              >
+                <RotateCcw className="w-4 h-4" /> Send another message
+              </button>
+            </div>
+          ) : (
+            <form className="contact-form" onSubmit={contactSubmit}>
+              <div className="contact-form-heading"><div><div className="section-eyebrow">Get in touch</div><h3>How can we help?</h3></div><span className="contact-form-icon"><Mail className="w-5 h-5" /></span></div>
+
+              {contactError && (
+                <div className="contact-form-feedback-error" role="alert">
+                  <AlertCircle className="w-5 h-5" />
+                  <div><strong>Error:</strong> {contactError}</div>
+                </div>
+              )}
+
+              <label>Your name <span className="required-mark">*</span><input name="name" type="text" autoComplete="name" required placeholder="Enter your name" disabled={contactSubmitting} /></label>
+              <div className="contact-form-grid">
+                <label>Email address <span className="required-mark">*</span><input name="email" type="email" autoComplete="email" required placeholder="you@example.com" disabled={contactSubmitting} /></label>
+                <label>Phone number<input name="phone" type="tel" autoComplete="tel" placeholder="Optional" disabled={contactSubmitting} /></label>
+              </div>
+              <label>What are you looking for?<select name="interest" defaultValue="" disabled={contactSubmitting}><option value="" disabled>Select a product</option><option>Travel and visitors insurance</option><option>Life insurance</option><option>Health or income protection</option><option>Something else</option></select></label>
+              <label>Message<textarea name="message" rows={3} placeholder="Tell us how we can help" disabled={contactSubmitting} /></label>
+              <button className="button-primary contact-submit" type="submit" disabled={contactSubmitting}>
+                {contactSubmitting ? (
+                  <><Loader2 className="w-4 h-4 animate-spin" /> Saving your inquiry...</>
+                ) : (
+                  <>Send inquiry <ArrowRight className="w-4 h-4" /></>
+                )}
+              </button>
+              <small className="contact-mailto-note"><Mail className="w-3.5 h-3.5" /> Your message is stored securely and sent directly to our advisors.</small>
+            </form>
+          )}
         </section>
       </main>
 
