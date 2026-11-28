@@ -5,20 +5,20 @@ import { getProduct } from '../../../src/data/insuranceProducts';
 import { getCanonicalUrl, getSiteContent, metadataImages } from '../../../src/lib/siteContent';
 
 interface InsurancePageProps {
-  params: Promise<{ product: string }>;
+  params: Promise<{ slug: string }>;
 }
 
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: InsurancePageProps): Promise<Metadata> {
-  const { product: productId } = await params;
-  const product = getProduct(productId);
+  const { slug } = await params;
+  const product = getProduct(slug);
   if (!product) return { title: 'Insurance | Insure Horizons' };
   const content = await getSiteContent();
-  const seo = content.productSeo[productId];
+  const seo = content.productSeo[slug];
   const title = seo?.title || `${product.name} | Insure Horizons`;
   const description = seo?.description || `${product.description} Compare illustrative estimates and talk with an Insure Horizons advisor.`;
-  const canonical = getCanonicalUrl(content.siteUrl, seo?.canonicalPath || `/insurance/${productId}`);
+  const canonical = getCanonicalUrl(content.siteUrl, seo?.canonicalPath || `/insurance/${slug}`);
   const images = metadataImages(content.siteUrl, seo?.ogImage || '');
   return {
     title,
@@ -30,8 +30,8 @@ export async function generateMetadata({ params }: InsurancePageProps): Promise<
 }
 
 export default async function InsurancePage({ params }: InsurancePageProps) {
-  const { product: productId } = await params;
-  const product = getProduct(productId);
+  const { slug } = await params;
+  const product = getProduct(slug);
   if (!product) notFound();
   const content = await getSiteContent();
   return <App key={product.id} initialProductId={product.id} initialSiteContent={content} />;

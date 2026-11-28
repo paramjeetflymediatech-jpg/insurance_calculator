@@ -35,7 +35,8 @@ export function isSiteContent(value: unknown): value is SiteContent {
 
   let hasValidSiteUrl = false;
   try { hasValidSiteUrl = Boolean(new URL(String(content.siteUrl)).host); } catch { hasValidSiteUrl = false; }
-  return hasValidSiteUrl && isSeo(content.homeSeo) && isSeo(content.blogSeo) &&
+  return hasValidSiteUrl && isSeo(content.homeSeo) && isSeo(content.blogSeo) && isSeo(content.contactSeo) &&
+    (!content.aboutSeo || isSeo(content.aboutSeo)) &&
     typeof content.blogHeading === 'string' && typeof content.blogIntro === 'string' &&
     typeof content.faqHeading === 'string' && typeof content.faqIntro === 'string' &&
     !!content.productSeo && typeof content.productSeo === 'object' &&

@@ -27,7 +27,8 @@ export async function PUT(request: Request) {
   }
 
   revalidatePath('/');
-  revalidatePath('/insurance/[product]', 'page');
+  revalidatePath('/contact');
+  revalidatePath('/insurance/[slug]', 'page');
   revalidatePath('/blogs');
   revalidatePath('/blogs/[slug]', 'page');
   return NextResponse.json({ ok: true });

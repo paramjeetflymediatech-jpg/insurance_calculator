@@ -5,7 +5,7 @@ import type { BlogPost, FaqItem, SeoSettings, SiteContent } from '../types/siteC
 import { INSURANCE_PRODUCTS } from '../data/insuranceProducts';
 
 type AdminTab = 'seo' | 'blog' | 'faq';
-type SeoKey = 'homeSeo' | 'blogSeo' | string;
+type SeoKey = 'homeSeo' | 'blogSeo' | 'contactSeo' | string;
 
 const blankSeo: SeoSettings = { title: '', description: '', canonicalPath: '', ogTitle: '', ogDescription: '', ogImage: '' };
 const newPost = (): BlogPost => ({
@@ -88,11 +88,11 @@ export function ContentAdmin() {
 
   const updateSeo = (next: SeoSettings) => {
     if (!content) return;
-    if (seoKey === 'homeSeo' || seoKey === 'blogSeo') setContent({ ...content, [seoKey]: next });
+    if (seoKey === 'homeSeo' || seoKey === 'blogSeo' || seoKey === 'contactSeo') setContent({ ...content, [seoKey]: next });
     else setContent({ ...content, productSeo: { ...content.productSeo, [productId]: next } });
   };
 
-  const currentSeo = !content ? blankSeo : seoKey === 'homeSeo' ? content.homeSeo : seoKey === 'blogSeo' ? content.blogSeo : content.productSeo[productId] || blankSeo;
+  const currentSeo = !content ? blankSeo : seoKey === 'homeSeo' ? content.homeSeo : seoKey === 'blogSeo' ? content.blogSeo : seoKey === 'contactSeo' ? content.contactSeo : content.productSeo[productId] || blankSeo;
   const selectedPost = content?.blogPosts.find((post) => post.id === selectedPostId);
   const updatePost = (next: BlogPost) => content && setContent({ ...content, blogPosts: content.blogPosts.map((post) => post.id === next.id ? next : post) });
   const updateFaq = (id: string, patch: Partial<FaqItem>) => content && setContent({ ...content, faqs: content.faqs.map((faq) => faq.id === id ? { ...faq, ...patch } : faq) });
@@ -130,7 +130,7 @@ export function ContentAdmin() {
             {tab === 'seo' && <>
               <div className="admin-editor-heading"><h2>Search and social settings</h2><p>Set page titles, descriptions, canonical URLs, and social preview fields.</p></div>
               <label className="admin-site-url">Website URL<input value={content.siteUrl} onChange={(event) => setContent({ ...content, siteUrl: event.target.value })} placeholder="https://example.com" /></label>
-              <div className="admin-select-row"><label>Edit metadata for<select value={seoKey} onChange={(event) => setSeoKey(event.target.value)}><option value="homeSeo">Home page</option><option value="blogSeo">Blog index</option><option value="product">Insurance product page</option></select></label>{seoKey === 'product' && <label>Product<select value={productId} onChange={(event) => setProductId(event.target.value)}>{INSURANCE_PRODUCTS.map((product) => <option key={product.id} value={product.id}>{product.name}</option>)}</select></label>}</div>
+              <div className="admin-select-row"><label>Edit metadata for<select value={seoKey} onChange={(event) => setSeoKey(event.target.value)}><option value="homeSeo">Home page</option><option value="blogSeo">Blogs index</option><option value="contactSeo">Contact page</option><option value="product">Insurance product page</option></select></label>{seoKey === 'product' && <label>Product<select value={productId} onChange={(event) => setProductId(event.target.value)}>{INSURANCE_PRODUCTS.map((product) => <option key={product.id} value={product.id}>{product.name}</option>)}</select></label>}</div>
               <SeoFields value={currentSeo} onChange={updateSeo} />
               <div className="admin-divider" />
               <div className="admin-editor-heading"><h2>Home page content</h2><p>These headings and introductions also appear in the public blog and FAQ sections.</p></div>

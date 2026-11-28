@@ -40,8 +40,9 @@ Set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` in the server environment before
 - `src/components/ProductQuoteResults.tsx`: estimate cards and side-by-side comparison.
 - `src/components/PurchaseRequestModal.tsx`: broker purchase inquiry handoff.
 - `app/page.tsx`: product discovery home page.
-- `app/insurance/[product]/page.tsx`: product-specific quote pages.
+- `app/insurance/[slug]/page.tsx`: slug-based product pages with per-product SEO metadata.
 - `app/layout.tsx`: shared document metadata and global styles.
 - `content/site-content.json`: editable site, blog, FAQ, and SEO content.
 - `app/admin/content/page.tsx`: password-protected content editor.
-- `app/blogs/`: article index and dynamic article pages. The old `/blog` URL redirects here.
+- `app/blogs/`: article index and dynamic article pages.
+- `app/contact/page.tsx`: standalone advisor contact page and inquiry form.

@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, CalendarDays } from 'lucide-react';
 import { ContentPageFrame } from '../../../src/components/ContentPageFrame';
+import { BlogArticleView } from '../../../src/components/BlogArticleView';
 import { getCanonicalUrl, getSiteContent, metadataImages } from '../../../src/lib/siteContent';
 
 interface BlogArticleProps {
@@ -35,6 +34,7 @@ export default async function BlogArticlePage({ params }: BlogArticleProps) {
   const post = content.blogPosts.find((item) => item.slug === slug && item.published);
   if (!post) notFound();
 
+  const otherPosts = content.blogPosts.filter((item) => item.slug !== slug && item.published);
   const canonical = getCanonicalUrl(content.siteUrl, `/blogs/${post.slug}`);
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -48,17 +48,9 @@ export default async function BlogArticlePage({ params }: BlogArticleProps) {
   };
 
   return (
-    <ContentPageFrame><main className="content-page-shell article-page-shell">
-      <article className="blog-article">
-        <Link className="article-back-link" href="/blogs"><ArrowLeft className="w-4 h-4" /> All guides</Link>
-        <div className="article-category">{post.category}</div>
-        <h1>{post.title}</h1>
-        <p className="article-excerpt">{post.excerpt}</p>
-        <div className="article-byline"><span>Insure Horizons</span><span>·</span><span><CalendarDays className="w-4 h-4" /><time dateTime={post.publishedAt}>{new Date(`${post.publishedAt}T12:00:00`).toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })}</time></span></div>
-        <div className="article-body">{post.body.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
-        <aside className="article-contact-cta"><strong>Want help with your options?</strong><p>Talk with an Insure Horizons advisor about your situation and next steps.</p><Link href="/#contact">Contact our team <ArrowLeft className="w-4 h-4" /></Link></aside>
-      </article>
+    <ContentPageFrame>
+      <BlogArticleView post={post} otherPosts={otherPosts} siteUrl={content.siteUrl} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replaceAll('<', '\\u003c') }} />
-    </main></ContentPageFrame>
+    </ContentPageFrame>
   );
 }

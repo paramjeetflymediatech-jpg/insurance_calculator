@@ -16,6 +16,22 @@
     "ogDescription": "Straightforward insurance information for your next decision.",
     "ogImage": ""
   },
+  "contactSeo": {
+    "title": "Contact Insure Horizons | Speak with an Insurance Advisor",
+    "description": "Contact Insure Horizons for help comparing travel, visitors, life, health, and income protection insurance options.",
+    "canonicalPath": "/contact",
+    "ogTitle": "Contact Insure Horizons",
+    "ogDescription": "Talk with a licensed insurance advisor about your coverage questions and next steps.",
+    "ogImage": ""
+  },
+  "aboutSeo": {
+    "title": "About Us | Insure Horizons Independent Canadian Insurance Brokerage",
+    "description": "Learn about Insure Horizons, our mission, independent brokerage advantage, and certified Canadian insurance advisors serving Alberta, Ontario, and British Columbia.",
+    "canonicalPath": "/about",
+    "ogTitle": "About Insure Horizons | Independent Canadian Insurance Brokerage",
+    "ogDescription": "Clear, unbiased insurance guidance across life, health, and travel coverage in Canada.",
+    "ogImage": ""
+  },
   "blogHeading": "Insurance blogs & insights",
   "blogIntro": "Straightforward answers and practical tips to help you understand your insurance options.",
   "faqHeading": "Questions, answered",

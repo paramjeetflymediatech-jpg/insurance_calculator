@@ -81,7 +81,7 @@ export function BlogArchive({ heading, intro, posts, siteUrl }: { heading: strin
         </> : <div className="blog-empty-state"><BookOpen className="w-7 h-7" /><h2>No guides found</h2><p>Try a different search phrase or choose another topic.</p><button type="button" onClick={() => { setQuery(''); setCategory('All topics'); }}>Clear filters</button></div>}
       </section>
 
-      <aside className="blog-advisor-cta"><div><span className="section-eyebrow">Still have questions?</span><h2>Get help with your next step.</h2><p>Talk with an Insure Horizons advisor about the options that fit your situation.</p></div><Link href="/#contact">Contact an advisor <ArrowRight className="w-4 h-4" /></Link></aside>
+      <aside className="blog-advisor-cta"><div><span className="section-eyebrow">Still have questions?</span><h2>Get help with your next step.</h2><p>Talk with an Insure Horizons advisor about the options that fit your situation.</p></div><Link href="/contact">Contact an advisor <ArrowRight className="w-4 h-4" /></Link></aside>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replaceAll('<', '\\u003c') }} />
     </main>
   );

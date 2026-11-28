@@ -38,7 +38,7 @@ export const INSURANCE_PRODUCTS: InsuranceProduct[] = [
     id: 'travel', group: 'travel', name: 'Travel insurance', shortName: 'Travel',
     description: 'Emergency medical cover for your next trip inside or outside Canada.', icon: 'Globe', highlight: 'Single-trip cover',
     questions: [age(), selectQuestion('destination', 'Where are you travelling?', [['Within Canada', 'canada'], ['United States', 'usa'], ['Worldwide, excluding the US', 'worldwide']]), numberQuestion('days', 'Trip length', 1, 365, 'days'), coverage([['$100,000', '100000'], ['$250,000', '250000'], ['$500,000', '500000']]), selectQuestion('tripCancellation', 'Add trip cancellation protection?', [['No, medical only', 'no'], ['Yes, include cancellation', 'yes']]),
-      { id: 'startDate', label: 'Departure date', type: 'date', required: true, hint: 'Choose an upcoming departure date.' }],
+    { id: 'startDate', label: 'Departure date', type: 'date', required: true, hint: 'Choose an upcoming departure date.' }],
     defaults: { age: '35', destination: 'worldwide', days: '14', coverage: '100000', tripCancellation: 'no', startDate: '' }
   },
   {

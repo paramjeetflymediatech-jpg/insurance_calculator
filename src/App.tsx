@@ -1,19 +1,20 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, Check, CheckCircle2, ChevronDown, Clock3,
+  ArrowDown, ArrowRight, ArrowUpRight, Check, CheckCircle2,
   HeartHandshake, Mail, MapPin, Phone, ShieldCheck
 } from 'lucide-react';
 import { BROKER_CONTACT } from './data/providersData';
-import { getProduct, INSURANCE_PRODUCTS, PRODUCT_GROUPS } from './data/insuranceProducts';
+import { getProduct } from './data/insuranceProducts';
 import { InsuranceProductCatalog } from './components/InsuranceProductCatalog';
 import { ProductQuoteForm } from './components/ProductQuoteForm';
 import { ProductQuoteResults } from './components/ProductQuoteResults';
 import { PurchaseRequestModal } from './components/PurchaseRequestModal';
+import { SiteHeader } from './components/SiteHeader';
+import { SiteFooter } from './components/SiteFooter';
 import { generateProductQuotes } from './services/productQuoteEngine';
 import { InsuranceProduct, ProductId, ProductQuoteOption } from './types/products';
 import type { SiteContent } from './types/siteContent';
@@ -36,7 +37,6 @@ export const App: React.FC<AppProps> = ({ initialProductId = null, initialSiteCo
   const scrollFormOnNextDetails = useRef(false);
   const [comparedIds, setComparedIds] = useState<string[]>([]);
   const [purchaseQuote, setPurchaseQuote] = useState<ProductQuoteOption | null>(null);
-  const [isInsuranceMenuOpen, setIsInsuranceMenuOpen] = useState(false);
   const quotes = useMemo(
     () => product ? generateProductQuotes(product.id, answers) : [],
     [product, answers]
@@ -107,55 +107,7 @@ export const App: React.FC<AppProps> = ({ initialProductId = null, initialSiteCo
 
   return (
     <div className="redesign-app">
-      <header className="redesign-header">
-        <div className="redesign-nav-wrap">
-          <Link className="brand-lockup" href="/" aria-label="Insure Horizons home">
-            <Image className="brand-symbol-image" src="/apple-touch-icon.png" alt="" width={52} height={52} priority />
-            <span className="brand-name">Insure<span>Horizons</span><small>Insurance, with a clearer view.</small></span>
-          </Link>
-          <nav className="redesign-nav" aria-label="Main navigation">
-            <Link className="home-nav-link" href="/">Home</Link>
-            <div className="insurance-nav-menu" onKeyDown={(event) => { if (event.key === 'Escape') setIsInsuranceMenuOpen(false); }}>
-              <button
-                type="button"
-                className="insurance-nav-trigger"
-                aria-expanded={isInsuranceMenuOpen}
-                aria-controls={isInsuranceMenuOpen ? 'insurance-nav-dropdown' : undefined}
-                onClick={() => setIsInsuranceMenuOpen((open) => !open)}
-                onKeyDown={(event) => { if (event.key === 'Escape') setIsInsuranceMenuOpen(false); }}
-              >
-                Insurance <ChevronDown className={`w-3.5 h-3.5${isInsuranceMenuOpen ? ' is-rotated' : ''}`} />
-              </button>
-              {isInsuranceMenuOpen && (
-                <div className="insurance-dropdown" id="insurance-nav-dropdown">
-                  <div className="insurance-dropdown-heading"><div><span>Explore coverage</span><strong>Choose the protection you need.</strong></div><button type="button" aria-label="Close insurance menu" onClick={() => setIsInsuranceMenuOpen(false)}>×</button></div>
-                  <div className="insurance-dropdown-groups">
-                    {PRODUCT_GROUPS.map((group) => (
-                      <div className="insurance-dropdown-group" key={group.id}>
-                        <h3>{group.name}</h3>
-                        {INSURANCE_PRODUCTS.filter((item) => item.group === group.id).map((item) => (
-                          <button type="button" key={item.id} onClick={() => { chooseProduct(item); setIsInsuranceMenuOpen(false); }}>
-                            <span>{item.name}</span><ArrowUpRight className="w-3.5 h-3.5" />
-                          </button>
-                        ))}
-                      </div>
-                    ))}
-                  </div>
-                  <Link className="insurance-dropdown-all" href={isProductRoute ? '/#products' : '#products'} onClick={() => setIsInsuranceMenuOpen(false)}>Browse all insurance options <ArrowRight className="w-3.5 h-3.5" /></Link>
-                </div>
-              )}
-            </div>
-            <Link href={isProductRoute ? '/#how-it-works' : '#how-it-works'}>How it works</Link>
-            <Link href="/blogs">Blogs</Link>
-
-            {!isProductRoute && <a href="#about">About us</a>}
-          </nav>
-          <div className="nav-actions">
-            <Link className="nav-contact" href={isProductRoute ? '/#contact' : '#contact'}>Contact us</Link>
-            <a className="nav-cta" href={`tel:${BROKER_CONTACT.phone}`}><Phone className="w-4 h-4" /> Talk to an advisor</a>
-          </div>
-        </div>
-      </header>
+      <SiteHeader onSelectProduct={chooseProduct} isProductRoute={isProductRoute} />
 
       <main id="top">
         {!isProductRoute && <>
@@ -248,7 +200,7 @@ export const App: React.FC<AppProps> = ({ initialProductId = null, initialSiteCo
 
         {!isProductRoute && <section className="about-section" id="about">
           <div className="about-visual"><div className="about-quote-mark">“</div><blockquote>Insurance is personal.<br />The advice should be, too.</blockquote><div className="about-signoff"><span className="about-signature">Insure Horizons</span><span>Independent guidance, built around you.</span></div><div className="about-sun" /></div>
-          <div className="about-copy"><div className="section-eyebrow">A broker in your corner</div><h2>More than policies.<br /><em>People who listen.</em></h2><p>Choosing insurance can feel complicated. We help you understand the options, compare what matters, and find a next step that feels right for you.</p><ul><li><CheckCircle2 className="w-4 h-4" /> Guidance across life, health, and travel</li><li><CheckCircle2 className="w-4 h-4" /> Support from quote to application</li><li><CheckCircle2 className="w-4 h-4" /> Clear answers when your needs change</li></ul><a className="text-action-link" href={`mailto:${BROKER_CONTACT.email}`}>Meet your broker team <ArrowRight className="w-4 h-4" /></a></div>
+          <div className="about-copy"><div className="section-eyebrow">A broker in your corner</div><h2>More than policies.<br /><em>People who listen.</em></h2><p>Choosing insurance can feel complicated. We help you understand the options, compare what matters, and find a next step that feels right for you.</p><ul><li><CheckCircle2 className="w-4 h-4" /> Guidance across life, health, and travel</li><li><CheckCircle2 className="w-4 h-4" /> Support from quote to application</li><li><CheckCircle2 className="w-4 h-4" /> Clear answers when your needs change</li></ul><Link className="text-action-link" href="/about">Meet your broker team <ArrowRight className="w-4 h-4" /></Link></div>
         </section>}
 
         <section className="contact-section" id="contact">
@@ -267,11 +219,7 @@ export const App: React.FC<AppProps> = ({ initialProductId = null, initialSiteCo
         </section>
       </main>
 
-      <footer className="redesign-footer">
-        <div className="footer-main"><Link className="brand-lockup footer-brand" href="/" aria-label="Insure Horizons home"><Image className="brand-symbol-image" src="/apple-touch-icon.png" alt="" width={52} height={52} /><span className="brand-name">Insure<span>Horizons</span><small>Insurance, with a clearer view.</small></span></Link><p>Independent guidance for the people, plans, and possibilities you care about.</p><a className="footer-booking" href={BROKER_CONTACT.bookingUrl} target="_blank" rel="noreferrer"><Clock3 className="w-4 h-4" /> Book an advisor meeting <ArrowUpRight className="w-4 h-4" /></a></div>
-        <div className="footer-links"><div><strong>Explore</strong><Link href={isProductRoute ? '/#products' : '#products'}>Insurance products</Link><Link href={isProductRoute ? '/#how-it-works' : '#how-it-works'}>How it works</Link><Link href="/blogs">Blogs</Link><Link href={isProductRoute ? '/#faq' : '#faq'}>FAQs</Link><Link href="/admin/content">Content admin</Link>{!isProductRoute && <a href="#about">About us</a>}</div><div><strong>Get in touch</strong><a href={`tel:${BROKER_CONTACT.phone}`}>{BROKER_CONTACT.phone}</a><a href={`mailto:${BROKER_CONTACT.email}`}>{BROKER_CONTACT.email}</a><span>{BROKER_CONTACT.address}</span></div><div><strong>Important information</strong><p>Pricing shown in the comparison experience is illustrative and for information only. Coverage, eligibility, and final premiums are confirmed by the insurer and may change after underwriting.</p></div></div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} {BROKER_CONTACT.brokerageName}. All rights reserved.</span><span>Licensed insurance broker · Alberta, Ontario & British Columbia</span></div>
-      </footer>
+      <SiteFooter isProductRoute={isProductRoute} />
 
       {product && purchaseQuote && <PurchaseRequestModal product={product} quote={purchaseQuote} onClose={() => setPurchaseQuote(null)} />}
     </div>

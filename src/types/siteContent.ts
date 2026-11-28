@@ -31,6 +31,8 @@ export interface SiteContent {
   siteUrl: string;
   homeSeo: SeoSettings;
   blogSeo: SeoSettings;
+  contactSeo: SeoSettings;
+  aboutSeo?: SeoSettings;
   blogHeading: string;
   blogIntro: string;
   faqHeading: string;
