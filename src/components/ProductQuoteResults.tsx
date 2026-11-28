@@ -90,7 +90,16 @@ export const ProductQuoteResults: React.FC<ProductQuoteResultsProps> = ({
 
       {comparedQuotes.length >= 2 ? (
         <div className="side-by-side" id="side-by-side">
-          <div className="side-by-side-heading"><div><div className="section-eyebrow">Side by side</div><h3>Compare your choices</h3></div><span>{comparedQuotes.length} plans selected</span></div>
+          <div className="side-by-side-heading">
+            <div>
+              <div className="section-eyebrow">Side by side</div>
+              <h3>Compare your choices</h3>
+            </div>
+            <div className="side-by-side-tags">
+              <span className="mobile-scroll-badge">Scroll horizontally →</span>
+              <span>{comparedQuotes.length} plans selected</span>
+            </div>
+          </div>
           <div className="comparison-scroll">
             <table>
               <thead><tr><th scope="col">Plan details</th>{comparedQuotes.map((quote) => <th scope="col" key={quote.id}>{quote.provider}<span>{quote.plan}</span></th>)}</tr></thead>
