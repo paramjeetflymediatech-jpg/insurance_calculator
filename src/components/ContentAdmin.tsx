@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { ArrowRight, Lock } from 'lucide-react';
 import type { BlogPost, FaqItem, SeoSettings, SiteContent } from '../types/siteContent';
 import { INSURANCE_PRODUCTS } from '../data/insuranceProducts';
 
@@ -159,15 +160,34 @@ export function ContentAdmin() {
   if (!content) return (
     <main className="admin-login-page">
       <section className="admin-login-card">
-        <div className="section-eyebrow">Insure Horizons</div>
-        <h1>Content admin</h1>
-        <p>Sign in to update blog articles, FAQs, search metadata, and view inquiries.</p>
+        <div className="admin-login-brand">
+          <div className="admin-login-icon">
+            <Lock className="w-5 h-5" />
+          </div>
+          <div>
+            <div className="section-eyebrow">Insure Horizons</div>
+            <h1>Content admin</h1>
+          </div>
+        </div>
+        <p>Sign in to update blog articles, FAQs, search metadata, and review customer inquiries from MySQL.</p>
         <form onSubmit={login}>
-          <label>Admin password<input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" required /></label>
-          <button className="button-primary" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
+          <label>
+            Admin password
+            <input
+              type="password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              autoComplete="current-password"
+              placeholder="Enter your admin password"
+              required
+            />
+          </label>
+          <button className="button-primary" type="submit" disabled={busy}>
+            {busy ? 'Signing in…' : 'Sign in to Admin'} <ArrowRight className="w-4 h-4" />
+          </button>
         </form>
         {message && <p className="admin-message" role="status">{message}</p>}
-        <a className="admin-back-link" href="/">Return to the website</a>
+        <a className="admin-back-link" href="/">← Return to the website</a>
       </section>
     </main>
   );
