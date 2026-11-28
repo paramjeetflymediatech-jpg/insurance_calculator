@@ -49,17 +49,14 @@ export function getDbPool(): Pool {
     password,
     database,
     waitForConnections: true,
-    connectionLimit: 10,
+    connectionLimit: 5,
     queueLimit: 0,
     connectTimeout: 5000,
     enableKeepAlive: true,
     keepAliveInitialDelay: 0,
   });
 
-  if (process.env.NODE_ENV !== 'production') {
-    globalThis.__mysqlPool = pool;
-  }
-
+  globalThis.__mysqlPool = pool;
   return pool;
 }
 
