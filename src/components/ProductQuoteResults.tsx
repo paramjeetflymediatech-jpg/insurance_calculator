@@ -52,8 +52,10 @@ export const ProductQuoteResults: React.FC<ProductQuoteResultsProps> = ({
               <div className="quote-option-topline">
                 <span className="provider-mark">{quote.providerMark}</span>
                 <span className="provider-name">{quote.provider}</span>
+                {quote.monthlyAvailable && <span className="quote-badge-monthly">Monthly Pay</span>}
               </div>
               <div className="quote-option-plan">{quote.plan}</div>
+              {quote.underwriter && <small className="quote-underwriter-tag">Underwritten by {quote.underwriter}</small>}
               <p className="quote-option-summary">{quote.summary}</p>
 
               <div className="quote-price-block">

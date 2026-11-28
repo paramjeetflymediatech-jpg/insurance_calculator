@@ -60,4 +60,7 @@ export interface ProductQuoteOption {
   highlights: string[];
   fitLabel: string;
   variation: number;
+  underwriter?: string;
+  monthlyAvailable?: boolean;
+  irccApproved?: boolean;
 }
